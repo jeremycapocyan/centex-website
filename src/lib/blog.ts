@@ -8,6 +8,52 @@ export type BlogPost = {
 
 export const posts: BlogPost[] = [
   {
+    "slug": "round-rock-frozen-pipes-home-insurance-checklist",
+    "title": "Frozen pipes in Round Rock: a home insurance checklist",
+    "description": "Before a Central Texas freeze, find your water shutoff, protect exposed pipes, and review what your homeowners or renters policy says about sudden water damage.",
+    "category": "Evergreen guide",
+    "published": "2026-11-30",
+    "updated": "2026-11-30",
+    "sourceDate": "2026-01-23",
+    "sourceTitle": "TDI: Avoid frozen pipes and costly water damage by taking steps now",
+    "sourceUrl": "https://www.tdi.texas.gov/blog/avoid-frozen-pipes-and-costly-water-damage.html",
+    "additionalSources": [
+      {
+        "title": "City of Round Rock: Winter Ready Water System",
+        "url": "https://www.roundrocktexas.gov/water-spot/2022/01/winter-ready-water-system/"
+      },
+      {
+        "title": "TDI: Winter storms and insurance coverage questions",
+        "url": "https://www.tdi.texas.gov/tips/winter-safety.html"
+      },
+      {
+        "title": "TDI: How to document damage when filing a claim",
+        "url": "https://www.tdi.texas.gov/tips/getting-your-insurance-claim-paid.html"
+      }
+    ],
+    "image": "/images/round-rock-frozen-pipes.webp",
+    "imageAlt": "AI-generated illustration of an insulated outdoor faucet cover on a limestone wall beside frosted grass",
+    "coverage": "home",
+    "sections": [
+      {
+        "heading": "Find your water shutoff before you need it",
+        "text": "Walk through where you would turn off the water if a pipe cracked. In a house, locate the homeowner’s shutoff and show the people you live with where it is. If you rent, save your property manager’s emergency maintenance number and ask which valves you can operate yourself. Keep that number and your insurer’s contact details somewhere you can reach during a power outage."
+      },
+      {
+        "heading": "Look for pipes exposed to cold",
+        "text": "Start with the attic, unheated garage, and outdoor faucets. Disconnect garden hoses, cover outdoor faucets, and insulate exposed pipes. Check the City of Round Rock’s guidance for preparing sprinklers and for when to drip a faucet. When cold weather arrives, opening the cabinets under a sink can help warm air reach the pipes."
+      },
+      {
+        "heading": "Check how your policy treats sudden water damage",
+        "text": "Ask your agent how your policy treats damage from a burst pipe and which deductible or limits may apply. The Texas Department of Insurance advises checking for sudden and accidental water damage coverage and warns that a claim may be affected if you did not take steps to protect pipes, such as leaving the heat on. Renters should ask how their belongings are treated and whom to contact about repairs to the building."
+      },
+      {
+        "heading": "If a pipe bursts, stop the water and document the damage",
+        "text": "If you can safely reach the shutoff, turn off the water. Contact your insurer promptly and notify your landlord or property manager if you rent. When it’s safe, take photos or video, take reasonable steps to prevent further damage, and save receipts for temporary repairs. Ask your insurer what it needs before you arrange permanent repairs."
+      }
+    ]
+  },
+  {
     "slug": "texas-home-auto-insurance-appraisal-rules-2026",
     "title": "Texas adopts new home and auto insurance appraisal rules",
     "description": "Texas published new appraisal rules on November 20. Learn which policies are affected starting March 1, 2027, and what to ask when repair estimates differ.",
