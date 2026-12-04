@@ -1,6 +1,6 @@
 # Carrier support and payment directory
 
-Reviewed October 14, 2026 against the official pages below. These are public support links; no credentials or payment information are collected by Centex. Public entry pages are preferred where billing systems vary by product. Recheck these sources when updating contacts.
+Directory-wide review completed October 14, 2026. National General was added and verified December 4, 2026. Carrier payments and sign-ins take place on the provider’s site. Public entry pages are preferred where billing systems vary by product. Recheck these sources when updating contacts.
 
 | Partner | Contacts | Payment / billing destination | Sources |
 | --- | --- | --- | --- |
@@ -13,6 +13,7 @@ Reviewed October 14, 2026 against the official pages below. These are public sup
 | Homeowners of America | Customer service: 866-407-9896 | https://portal.hoaic.com/login | [Official source](https://hoaic.com/contact-us/) [Official source](https://portal.hoaic.com/login) |
 | Liberty Mutual | Customer service: 800-290-8711; Billing & payments: 800-824-7317; Claims: 800-225-2467 | https://www.libertymutual.com/customer-support/billing-and-payment-options | [Official source](https://www.libertymutual.com/customer-support) [Official source](https://www.libertymutual.com/customer-support/billing-and-payment-options) |
 | Mercury | Customer service: 800-503-3724; Claims: 800-503-3724 | https://www.mercuryinsurance.com/payment/one-time-payment.html | [Official source](https://www.mercuryinsurance.com/contact.html) [Official source](https://www.mercuryinsurance.com/payment/faq.html) [Official source](https://www.mercuryinsurance.com/payment/one-time-payment.html) |
+| National General | Auto customer service: 888-293-5108, Homeowners customer service: 888-325-1190, Claims: 800-468-3466 | [MyNatGenPolicy / Quick Pay](https://www.mynatgenpolicy.com/) | [Customer service](https://nationalgeneral.com/about-us/contact-us/) [Policyholder payment](https://nationalgeneral.com/policyholders/) [Claims center](https://claims.nationalgeneral.com/) [Agent login](https://natgenagency.com/LoginU.aspx) |
 | Nationwide Life | Customer service: 800-848-6331; Billing & payments: 800-543-3747; Claims: 800-848-6331 | https://www.nationwide.com/bill-pay | [Official source](https://www.nationwide.com/personal/contact/call-us/?tab=insurance) [Official source](https://www.nationwide.com/bill-pay) |
 | Progressive | Customer service: 888-671-4405; Claims: 800-776-4737 | https://www.progressive.com/rp/ezpay | [Official source](https://www.progressive.com/contact-us/) [Official source](https://www.progressive.com/manage-policy/) [Official source](https://www.progressive.com/rp/ezpay) |
 | Safeco | Customer service: 800-290-8711 | https://www.safeco.com/customer-support | [Official source](https://www.safeco.com/customer-support) |
@@ -27,6 +28,7 @@ Reviewed October 14, 2026 against the official pages below. These are public sup
 - Hiscox: public policy management page requires phone support for credit-card and billing-address changes. Do not label this link an online payment form.
 - BTIS DirectPay: only for accounts enrolled in that program. Carrier-billed and agency-billed policies may require a different route. The general BTIS number was previously mislabeled as claims.
 - Nationwide Life: use life service/claims and life billing numbers, not auto/property claims.
+- National General: use MyNatGenPolicy for Quick Pay and follow the billing statement if it names a different portal. Use the claims center number for general claims. The NatGen agent login is linked separately for producers.
 - USLI: corrected claims to 888-523-5545, option 3; billing portal applies to direct-billed policies.
 - Safeco: its current public customer-support page displays Liberty Mutual support and payment links. Keep the Safeco directory name for existing customers and explain the routing.
 - HOA: portal confirms billing/payment details; label it a billing/policy portal rather than promising guest payment.

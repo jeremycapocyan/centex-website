@@ -23,11 +23,16 @@ export function CarrierDirectory() {
           <dl className="carrier-phones">{carrier.contacts.map(contact => <div key={contact.label}><dt>{contact.label}</dt><dd><a href={`tel:+1${contact.phone.replaceAll("-", "")}`} aria-label={`${carrier.name} ${contact.label}: ${contact.phone}`}><Phone size={14} aria-hidden="true" />{contact.phone}</a></dd></div>)}</dl>
           <p className="carrier-payment-note">{carrier.payment.note}</p>
           <a className="carrier-website" href={carrier.website} target="_blank" rel="noopener noreferrer">Visit carrier website<ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>
+          {carrier.supportLinks?.map(({ label, url }) => (
+            <a className="carrier-website" key={url} href={url} target="_blank" rel="noopener noreferrer">
+              {label}<ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ))}
         </div>
       </details>)}
     </div>
     {matches.length === 0 && <div className="carrier-empty"><Search size={28} aria-hidden="true" /><h3>No carrier found for “{query}”</h3><p>Try another name or view all our partners. Looking for IPFS? Use the premium financing section below.</p><button className="button button-navy" onClick={() => setQuery("")}>View all {carriers.length} partners</button></div>}
-    <p className="carrier-directory-note">Have your policy or billing account number ready. Payment links open the provider’s website in a new tab. If your bill comes from a finance company or your mortgage escrow, follow that bill’s instructions. Support and payment information reviewed October 14, 2026.</p>
+    <p className="carrier-directory-note">Have your policy or billing account number ready. Payment links open the provider’s website in a new tab. If your bill comes from a finance company or your mortgage escrow, follow that bill’s instructions. Directory-wide review completed October 14, 2026.</p>
     <PremiumFinanceCard />
   </div>;
 }

@@ -1,7 +1,15 @@
 // Official support and payment sources are recorded per carrier.
-// Reviewed October 14, 2026. See docs/carrier-contacts.md for routing details.
+// See docs/carrier-contacts.md for review dates and routing details.
 export type CarrierContact = { label: string; phone: string };
-export type Carrier = { slug: string; name: string; website: string; contacts: CarrierContact[]; payment: { url: string; label: string; note: string }; sources: string[] };
+export type Carrier = {
+  slug: string;
+  name: string;
+  website: string;
+  contacts: CarrierContact[];
+  payment: { url: string; label: string; note: string };
+  supportLinks?: { label: string; url: string }[];
+  sources: string[];
+};
 
 export const carriers: Carrier[] = [
   {
@@ -221,6 +229,47 @@ export const carriers: Carrier[] = [
       "https://www.mercuryinsurance.com/contact.html",
       "https://www.mercuryinsurance.com/payment/faq.html",
       "https://www.mercuryinsurance.com/payment/one-time-payment.html"
+    ]
+  },
+  {
+    "slug": "national-general",
+    "name": "National General",
+    "website": "https://nationalgeneral.com/",
+    "contacts": [
+      {
+        "label": "Auto customer service",
+        "phone": "888-293-5108"
+      },
+      {
+        "label": "Homeowners customer service",
+        "phone": "888-325-1190"
+      },
+      {
+        "label": "Claims",
+        "phone": "800-468-3466"
+      }
+    ],
+    "payment": {
+      "url": "https://www.mynatgenpolicy.com/",
+      "label": "Pay via MyNatGenPolicy",
+      "note": "Have your policy number ready. Choose Quick Pay, or follow the payment instructions on your bill if it lists a different portal."
+    },
+    "supportLinks": [
+      {
+        "label": "Report a claim online",
+        "url": "https://claims.nationalgeneral.com/"
+      },
+      {
+        "label": "NatGen agent login",
+        "url": "https://natgenagency.com/LoginU.aspx"
+      }
+    ],
+    "sources": [
+      "https://nationalgeneral.com/about-us/contact-us/",
+      "https://nationalgeneral.com/policyholders/",
+      "https://www.mynatgenpolicy.com/",
+      "https://claims.nationalgeneral.com/",
+      "https://natgenagency.com/LoginU.aspx"
     ]
   },
   {
