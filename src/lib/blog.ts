@@ -8,6 +8,48 @@ export type BlogPost = {
 
 export const posts: BlogPost[] = [
   {
+    "slug": "how-to-file-texas-insurance-complaint",
+    "title": "How to get help with a Texas insurance complaint",
+    "description": "After TDI’s fiscal 2026 report, here’s how Round Rock residents can document a home or auto insurance problem and decide when to ask the state for help.",
+    "category": "Consumer news",
+    "published": "2026-12-07",
+    "updated": "2026-12-07",
+    "sourceDate": "2026-11-30",
+    "sourceTitle": "TDI: Fiscal 2026 insurance complaint and recovery results",
+    "sourceUrl": "https://www.tdi.texas.gov/news/2026/tdi11302026.html",
+    "additionalSources": [
+      {
+        "title": "TDI: How to get help with a homeowners or renters insurance complaint",
+        "url": "https://www.tdi.texas.gov/consumer/homeowners-renters-insurance-complaint.html"
+      },
+      {
+        "title": "TDI: How to get help with an auto insurance complaint",
+        "url": "https://www.tdi.texas.gov/consumer/auto-insurance-complaint.html"
+      }
+    ],
+    "image": "/images/texas-insurance-complaint-paperwork.webp",
+    "imageAlt": "AI-generated illustration of a hand sorting paperwork into a navy file folder beside an envelope and notebook",
+    "coverage": "home",
+    "sections": [
+      {
+        "heading": "What Texas reported on November 30",
+        "text": "The Texas Department of Insurance (TDI) reported that it resolved more than 25,000 complaints and helped Texans recover $123.4 million in fiscal year 2026. Questions about service, claim handling, and settlement offers were among the most common concerns. The report summarizes past results and announces no new rule or effective date. The outcome of any individual complaint depends on its facts and the policy."
+      },
+      {
+        "heading": "Ask the insurer for a written explanation",
+        "text": "If you’re in Round Rock and a claim stalls or a decision surprises you, start with the insurer or your agent. Have your policy and claim numbers handy. Ask whether the insurer needs anything from you and when to expect the next update. If it has denied a claim or offered less than you expected, ask which policy terms and estimate items informed the decision."
+      },
+      {
+        "heading": "Put the important records in one place",
+        "text": "Keep the policy that was in effect at the time of the loss, the insurer’s letters or emails, and a short timeline of who you spoke with and when. For a repair dispute, keep the insurer’s estimate alongside the contractor’s or body shop’s estimate. Mark the items you believe were missed or priced differently. When asking for a review, state what you want clarified and include the records that explain why."
+      },
+      {
+        "heading": "Know when to contact the state",
+        "text": "If the issue is still unresolved, use the TDI guide below for your type of insurance to reach its online complaint system. TDI can contact a regulated company for a response and review what it says. Its auto guide explains that the department cannot decide who caused a crash and generally cannot help with a complaint against another person’s insurer. For a question about where to start, call TDI at 800-252-3439, weekdays from 8 a.m. to 5 p.m. Central time."
+      }
+    ]
+  },
+  {
     "slug": "round-rock-frozen-pipes-home-insurance-checklist",
     "title": "Frozen pipes in Round Rock: a home insurance checklist",
     "description": "Before a Central Texas freeze, find your water shutoff, protect exposed pipes, and review what your homeowners or renters policy says about sudden water damage.",

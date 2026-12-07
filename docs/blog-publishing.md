@@ -15,3 +15,9 @@ SEO uses the current production host. When the new site moves to the Centex cust
 `public/images/insurance-fraud-awareness.webp` was created with the built-in image generation tool and optimized to 1440 x 960 WebP. It is a symbolic still life, labeled as AI-generated illustration in the article, not a photograph of a real event.
 
 Prompt: Create a high-quality editorial illustration with realistic photographic textures for an insurance agency journal article about preventing insurance fraud. Landscape 3:2 composition. On a light oak desk beside a softly sunlit window: a magnifying glass resting over blank insurance paperwork, a navy blue folder, a small ceramic white house and a blue toy car. Thoughtful clean arrangement, warm neutral tones with navy and sky blue accents, realistic scale, subtle depth of field. No people, no readable text, no logos, no seals, no police imagery, no watermark. This is a symbolic still life, not a depiction of an actual news event. Keep all key objects in the central safe crop area.
+
+## December 7, 2026 article image
+
+The built-in image generation tool created the illustration for `public/images/texas-insurance-complaint-paperwork.webp`. The article labels the image as AI-generated.
+
+> Create a 3:2 horizontal editorial photograph-style illustration for a Texas insurance agency article about preparing an insurance complaint. Overhead scene on a muted blue-gray kitchen table: a dark-blue accordion file folder partly open, a plain closed envelope, and a cream notebook open beside a pen; one hand arranges a small stack of papers with subtle abstract gray lines and no legible text. Soft, natural side light, realistic materials, calm and orderly, restrained cream and slate palette. Keep the folder, papers and hand near the center for a wide mobile crop. No visible face, no actual claimant, no legible lettering, no addresses or policy numbers, no trademarks, no watermark.
