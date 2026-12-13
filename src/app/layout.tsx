@@ -8,6 +8,7 @@ import "./blog.css";
 import "./modern.css";
 import { SiteMotion } from "@/components/site-motion";
 import { siteUrl } from "@/lib/site";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -19,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><body><Header /><main id="main">{children}</main><Footer /><SiteMotion /><GuidedAssistant /></body></html>;
+  return <html lang="en"><body><Header /><main id="main">{children}</main><Footer /><SiteMotion /><GuidedAssistant /><Analytics /></body></html>;
 }
