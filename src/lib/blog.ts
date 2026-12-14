@@ -8,6 +8,60 @@ export type BlogPost = {
 
 export const posts: BlogPost[] = [
   {
+    "slug": "texas-insurance-consumer-rights-notices-2027",
+    "title": "Texas insurance consumer rights notices change January 1",
+    "description": "Texas is updating the rights notices for personal auto, homeowners, dwelling, and renters insurance. Learn when to look for the new notice and how to use it.",
+    "category": "Consumer news",
+    "published": "2026-12-14",
+    "updated": "2026-12-14",
+    "sourceDate": "2026-10-02",
+    "sourceTitle": "TDI adopted rule: Consumer Bills of Rights, Commissioner’s Order No. 2026-10132",
+    "sourceUrl": "https://www.tdi.texas.gov/rules/2026/documents/202610132.pdf",
+    "additionalSources": [
+      {
+        "title": "Texas Register: Rule text and effective date",
+        "url": "https://www.sos.texas.gov/sites/default/files/register/issue-edd7a0be-2026-10-02/html/October22026/Adopted%20Rules/28.INSURANCE.html"
+      },
+      {
+        "title": "Personal auto notice (English)",
+        "url": "https://www.tdi.texas.gov/rules/2026/documents/59970bautoenglish.pdf"
+      },
+      {
+        "title": "Aviso de seguro de automóvil personal (español)",
+        "url": "https://www.tdi.texas.gov/rules/2026/documents/59970bautospanish.pdf"
+      },
+      {
+        "title": "Homeowners, dwelling, and renters notice (English)",
+        "url": "https://www.tdi.texas.gov/rules/2026/documents/59971bhomeenglish.pdf"
+      },
+      {
+        "title": "Aviso de seguro de vivienda e inquilinos (español)",
+        "url": "https://www.tdi.texas.gov/rules/2026/documents/59971bhomespanish.pdf"
+      }
+    ],
+    "image": "/images/texas-consumer-rights-notices.webp",
+    "imageAlt": "AI-generated illustration of house keys and a car key beside two sets of papers on a wooden table",
+    "coverage": "home",
+    "sections": [
+      {
+        "heading": "When the updated notices take effect",
+        "text": "The Texas Register published the adopted rule on October 2, 2026. It takes effect January 1, 2027. The rule updates two Consumer Bills of Rights, one for personal auto and one for homeowners, dwelling, and renters insurance. The Texas Windstorm Insurance Association and Texas FAIR Plan Association are outside this residential-property notice rule."
+      },
+      {
+        "heading": "Where to find your copy",
+        "text": "Beginning January 1, insurers subject to the rule must include the updated notice with new policies and send it with renewal notices if they haven’t already given the policyholder the updated version. If you prefer Spanish, ask your insurer for that version. You can also request an electronic copy. The forms are labeled “2026 Version,” even though distribution of the updated notices becomes mandatory in 2027."
+      },
+      {
+        "heading": "Which questions the notice can help you ask",
+        "text": "The updated notices describe rights involving policy decisions, claim appraisal, and the use of credit information. If your insurer uses credit information to rate your policy and you want it to consider more recent information, ask how to request a review and when the result would apply. The notices also explain protections against a different rate based on the death of a spouse."
+      },
+      {
+        "heading": "Keep the notice with your policy documents",
+        "text": "When your next policy packet arrives in Round Rock, save the notice alongside the declarations page and policy forms. Use the notice to look up a right or find the right contact, the declarations page to check dates and limits, and the policy forms to read the coverage terms. The English and Spanish notices for both policy types are linked below."
+      }
+    ]
+  },
+  {
     "slug": "how-to-file-texas-insurance-complaint",
     "title": "How to get help with a Texas insurance complaint",
     "description": "After TDI’s fiscal 2026 report, here’s how Round Rock residents can document a home or auto insurance problem and decide when to ask the state for help.",

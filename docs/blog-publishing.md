@@ -21,3 +21,9 @@ Prompt: Create a high-quality editorial illustration with realistic photographic
 The built-in image generation tool created the illustration for `public/images/texas-insurance-complaint-paperwork.webp`. The article labels the image as AI-generated.
 
 > Create a 3:2 horizontal editorial photograph-style illustration for a Texas insurance agency article about preparing an insurance complaint. Overhead scene on a muted blue-gray kitchen table: a dark-blue accordion file folder partly open, a plain closed envelope, and a cream notebook open beside a pen; one hand arranges a small stack of papers with subtle abstract gray lines and no legible text. Soft, natural side light, realistic materials, calm and orderly, restrained cream and slate palette. Keep the folder, papers and hand near the center for a wide mobile crop. No visible face, no actual claimant, no legible lettering, no addresses or policy numbers, no trademarks, no watermark.
+
+## December 14, 2026 article image
+
+The built-in image generation tool created the illustration for `public/images/texas-consumer-rights-notices.webp`. The article labels the image as AI-generated.
+
+> Create a landscape 3:2 editorial photograph-style illustration for an article about Texas consumer rights notices for personal auto, home and renters insurance. On a sunlit entryway console, place two separate small piles of cream policy-style pages with faint abstract gray lines, a pair of house keys and an unbranded car key remote. In the soft background, show a residential front door with diffused glass. Natural daylight, calm blue-gray and warm wood tones, polished real textures, a three-quarter view with the objects in the middle for a mobile crop. No people, legible text, seals, trademarks, identifiable address, or watermark. This is a symbolic editorial illustration, not a government document or actual customer scene.
