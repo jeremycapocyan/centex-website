@@ -40,25 +40,25 @@ const coverageOptions = [
     icon: ShieldCheck,
     coverage: "General liability",
     question: "What if a member gets hurt on the gym floor?",
-    text: "Review how a policy could respond to claims such as a locker room slip or a trip over equipment. Ask how it treats members, trial visitors, and injuries during workouts.",
+    text: "A locker room slip or a trip over equipment can lead to a claim. Ask how a policy treats injuries to members and guests, including injuries during workouts.",
   },
   {
     icon: Activity,
     coverage: "Professional liability",
     question: "What if a client says a trainer’s instructions caused an injury?",
-    text: "Review claims tied to coaching, group instruction, or supervision. Ask which classes and services are included and how the policy treats independent trainers.",
+    text: "Ask which classes and coaching services the policy includes, and whether independent trainers are covered or need their own insurance.",
   },
   {
     icon: Dumbbell,
     coverage: "Commercial property",
     question: "What would it cost to replace your equipment?",
-    text: "Review coverage for racks, machines, reformers, and improvements you’ve made to the space. Ask how the policy values equipment you own and equipment you lease.",
+    text: "Check your policy limits and how it values your equipment. If you lease equipment or have made improvements to the space, review what you’d be responsible for replacing.",
   },
   {
     icon: Clock,
     coverage: "Business income",
     question: "What happens to revenue if you have to close for repairs?",
-    text: "Business income coverage, also called business interruption coverage, can help with lost income and certain ongoing expenses after a covered loss. Ask when it starts and how long it lasts.",
+    text: "Membership revenue can fall while rent and other bills continue. Ask how business income coverage could help after a covered loss, when it would start, and how long it could last.",
   },
 ];
 
@@ -80,7 +80,7 @@ export default async function FitnessGymPage() {
           <div className="fitness-intro">
             <p className="eyebrow">Texas business insurance</p>
             <h1>Insurance options for <em>gyms &amp; fitness studios.</em></h1>
-            <p>Centex Insurance Solutions helps Texas gym and studio owners explore coverage for member injuries, training claims, equipment damage, and closure after a covered loss.</p>
+            <p><strong>Could your gym absorb a member injury claim or a month without membership revenue after a fire?</strong> Centex Insurance Solutions helps Texas gyms and studios review options for liability, equipment damage, and lost income after a covered loss.</p>
             <ul className="fitness-facility-list" aria-label="Facilities we can help">
               <li>Independent gyms</li>
               <li>Boutique studios</li>
@@ -108,8 +108,8 @@ export default async function FitnessGymPage() {
     <section className="section fitness-risks" id="fitness-coverage" tabIndex={-1} aria-labelledby="fitness-coverage-title">
       <div className="container">
         <div className="fitness-section-heading">
-          <h2 id="fitness-coverage-title">Coverage options to review with an agent</h2>
-          <p>Consider how members use your space, who teaches there, the equipment you rely on, and the costs you’d still have to pay during a closure.</p>
+          <h2 id="fitness-coverage-title">Choose coverage for how your gym operates</h2>
+          <p>Adding classes, bringing in independent trainers, or offering unstaffed access can change the risks you need to insure. Reviewing limits and exclusions now can help you understand which costs could fall to your business after a claim.</p>
         </div>
         <div className="fitness-risk-grid">
           {coverageOptions.map(({ icon: CoverageIcon, coverage, question, text }) => (
@@ -127,7 +127,7 @@ export default async function FitnessGymPage() {
         <div className="fitness-review">
           <div>
             <h2>Opening, renewing, or expanding?</h2>
-            <p>Tell us how your facility runs. A Centex Insurance Solutions agent can help you review available options and explain how your operations or lease may affect them.</p>
+            <p>Tell us what you offer, who leads your classes, and what your lease requires. A Centex Insurance Solutions agent can help you compare available options and identify the expenses you might have to cover yourself.</p>
             <a className="button button-primary" href="#gym-quote">Request a quote <ArrowRight size={17} aria-hidden="true" /></a>
             <div className="fitness-contact">
               <a className="fitness-link" href={agency.telephone}><Phone size={17} aria-hidden="true" /> Call {agency.phone}</a>
