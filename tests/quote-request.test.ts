@@ -20,6 +20,18 @@ test("validation normalizes input and rejects invalid or injected contact fields
   assert.ok(validateQuote({ ...sample, contactPermission: "true" }).errors.contactPermission);
 });
 
+test("fitness gym leads require a facility name and commercial coverage", () => {
+  const gym = { ...sample, campaign: "fitness-gym", businessName: "  Hill Country Strength  " };
+  const valid = validateQuote(gym);
+  assert.deepEqual(valid.errors, {});
+  assert.equal(valid.data.businessName, "Hill Country Strength");
+  assert.ok(validateQuote({ ...gym, businessName: "" }).errors.businessName);
+  assert.ok(validateQuote({ ...gym, businessName: "Gym\r\nBcc: someone" }).errors.businessName);
+  assert.ok(validateQuote({ ...gym, facilityType: "unlisted" }).errors.facilityType);
+  assert.ok(validateQuote({ ...gym, coverage: "home" }).errors.coverage);
+  assert.ok(validateQuote({ ...gym, campaign: "other" }).errors.campaign);
+});
+
 test("email escapes user HTML, keeps comments, and embeds the real supplied logo", () => {
   const email = buildQuoteEmail({ ...sample, firstName: '<img src=x onerror="attack()">', comments: "Line one\n<script>bad()</script>&" }, "test-reference");
   assert.ok(email.html.includes("&lt;script&gt;bad()&lt;/script&gt;&amp;"));
@@ -87,9 +99,11 @@ test("quote API rejects invalid input and only confirms accepted submissions", a
   const original = Object.fromEntries(keys.map(key => [key, process.env[key]]));
   let calls = 0;
   let fail = false;
-  t.mock.method(globalThis, "fetch", async (url: string) => {
+  const sentMessages: { subject: string; body: { content: string }; toRecipients: { emailAddress: { address: string } }[] }[] = [];
+  t.mock.method(globalThis, "fetch", async (url: string, init: RequestInit) => {
     calls++;
     if (String(url).includes("login.microsoftonline.com")) return Response.json({ access_token: "fake" });
+    sentMessages.push(JSON.parse(String(init.body)).message);
     return new Response(null, { status: fail ? 503 : 202 });
   });
   t.mock.method(console, "error", () => {});
@@ -120,6 +134,22 @@ test("quote API rejects invalid input and only confirms accepted submissions", a
     assert.equal(failure.status, 502);
     assert.equal((await failure.json()).success, undefined);
     assert.equal((await POST(request(failed))).status, 409);
+
+    fail = false;
+    const gym = { ...sample, campaign: "fitness-gym", businessName: "Studio <&>", facilityType: "Personal training studio" };
+    const rejectedGym = await POST(request({ ...gym, businessName: "", formToken: token() }));
+    assert.equal(rejectedGym.status, 400);
+    assert.ok((await rejectedGym.json()).errors.businessName);
+    const acceptedGym = await POST(request({ ...gym, formToken: token() }));
+    assert.equal(acceptedGym.status, 200);
+    assert.ok((await acceptedGym.json()).reference);
+    const gymMessage = sentMessages.at(-1)!;
+    assert.equal(gymMessage.subject, "Fitness gym quote request — Studio <&>");
+    assert.equal(gymMessage.toRecipients[0].emailAddress.address, "service@centexis.com");
+    assert.ok(gymMessage.body.content.includes("Studio &lt;&amp;&gt;"));
+    assert.ok(gymMessage.body.content.includes("Personal training studio"));
+    assert.ok(gymMessage.body.content.includes("Facility ZIP Code"));
+    assert.ok(!sentMessages[0].subject.includes("Fitness gym"));
   } finally {
     for (const key of keys) { if (original[key] === undefined) delete process.env[key]; else process.env[key] = original[key]; }
   }
