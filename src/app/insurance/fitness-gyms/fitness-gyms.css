@@ -1,6 +1,6 @@
 .fitness-hero {
   padding: 28px 0 64px;
-  background: radial-gradient(ellipse at 18% 8%, #fff, transparent 60%), #edf5fa;
+  background: radial-gradient(ellipse at 12% 0%, #fff 15%, transparent 70%), #eaf3fa;
 }
 
 .fitness-hero .breadcrumb {
@@ -16,6 +16,12 @@
   align-items: start;
 }
 
+.fitness-hero-upcoming .fitness-hero-grid {
+  grid-template-areas: "intro photo";
+  grid-template-rows: auto;
+  align-items: center;
+}
+
 .fitness-intro {
   grid-area: intro;
 }
@@ -23,24 +29,45 @@
 .fitness-intro h1 {
   max-width: 620px;
   margin: 12px 0 18px;
-  font-size: clamp(40px, 5.1vw, 70px);
+  font-size: clamp(36px, 4.6vw, 62px);
   line-height: 1.04;
   letter-spacing: -.055em;
+  text-wrap: balance;
 }
 
 .fitness-intro h1 em {
   color: var(--blue);
 }
 
-.fitness-intro > p:not(.eyebrow) {
-  margin-bottom: 23px;
+.fitness-intro h1 + p {
+  margin-bottom: 18px;
   max-width: 53ch;
   color: var(--muted);
   font-size: clamp(15px, 1.7vw, 18px);
   line-height: 1.65;
 }
 
-.fitness-actions {
+.fitness-facility-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.fitness-facility-list li {
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.fitness-actions,
+.fitness-contact {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -53,7 +80,7 @@
   white-space: normal;
 }
 
-.fitness-phone {
+.fitness-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -63,8 +90,17 @@
   font-weight: 700;
 }
 
-.fitness-phone:hover {
+.fitness-link:hover {
   text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.fitness-timing {
+  max-width: 51ch;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: .83rem;
+  line-height: 1.55;
 }
 
 .fitness-hero-photo {
@@ -77,8 +113,13 @@
   position: relative;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  border-radius: 38px 12px 12px;
+  border-radius: 24px;
   background: #cadbe4;
+}
+
+.fitness-hero-upcoming .fitness-photo-frame {
+  aspect-ratio: 5 / 4;
+  box-shadow: 0 16px 40px #133e5d20;
 }
 
 .fitness-photo-frame img {
@@ -144,6 +185,8 @@
   min-height: 88px;
 }
 
+.fitness-link:focus-visible,
+.fitness-risks:focus-visible,
 .fitness-quote a:focus-visible,
 .fitness-quote select:focus-visible,
 .fitness-quote:focus-visible {
@@ -162,6 +205,10 @@
 .fitness-section-heading {
   max-width: 680px;
   margin-bottom: 32px;
+}
+
+.fitness-risks {
+  scroll-margin-top: 112px;
 }
 
 .fitness-section-heading h2,
@@ -184,25 +231,35 @@
 .fitness-risk-card {
   padding: clamp(20px, 3vw, 30px);
   border: 1px solid var(--line);
+  border-top: 3px solid #c5ddef;
   border-radius: 16px;
   background: #fff;
 }
 
-.fitness-risk-card .coverage-icon {
+.fitness-risk-card header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   margin-bottom: 14px;
 }
 
-.fitness-coverage-name {
-  margin: 0 0 8px;
-  color: var(--blue);
-  font-size: .82rem;
-  font-weight: 700;
+.fitness-risk-card .coverage-icon {
+  width: 46px;
+  height: 46px;
+  margin: 0;
+  flex: none;
 }
 
 .fitness-risk-card h3 {
-  margin: 0 0 10px;
+  margin: 0;
   font-size: clamp(20px, 2.5vw, 26px);
   line-height: 1.2;
+}
+
+.fitness-coverage-question {
+  margin-bottom: 7px;
+  color: var(--navy);
+  font-weight: 650;
 }
 
 .fitness-risk-card p:last-child,
@@ -233,6 +290,12 @@
   background: #edf5fa;
 }
 
+.fitness-contact {
+  margin-top: 6px;
+  column-gap: 16px;
+  row-gap: 0;
+}
+
 .fitness-review ul {
   display: grid;
   gap: 18px;
@@ -260,6 +323,14 @@
     grid-template-rows: auto;
   }
 
+  .fitness-hero-upcoming .fitness-hero-grid {
+    grid-template-areas: "intro" "photo";
+  }
+
+  .fitness-hero-upcoming .fitness-photo-frame {
+    aspect-ratio: 3 / 2;
+  }
+
   .fitness-review {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -274,7 +345,8 @@
     margin-bottom: 20px;
   }
 
-  .fitness-quote {
+  .fitness-quote,
+  .fitness-risks {
     scroll-margin-top: 88px;
   }
 

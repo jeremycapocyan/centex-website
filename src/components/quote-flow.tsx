@@ -78,7 +78,7 @@ export function QuoteFlow({ formToken, coverage, onCoverageChange, campaign }: {
     <div className="quote-form-card">
       {fitnessGym ? (
         <div className="quote-form-heading fitness-form-heading">
-          <div><h2 id="fitness-form-title">Request a gym insurance quote</h2><p>Tell us about your facility. A Centex agent will follow up about your options.</p></div>
+          <div><h2 id="fitness-form-title">Request a quote for your gym or studio</h2><p>Tell us about your facility. A Centex Insurance Solutions agent will follow up about your options.</p></div>
         </div>
       ) : <>
         <div className="quote-form-heading"><span className="quote-step">01</span><div><h2>What would you like to protect?</h2><p>Select a coverage type to get started.</p></div></div>
