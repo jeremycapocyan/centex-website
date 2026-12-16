@@ -12,8 +12,6 @@ export const agency = {
   carriers: "/#partners",
 };
 
-export const fitnessGymPath = "/insurance/fitness-gyms/";
-
 export const services = [
   { slug: "auto", name: "Auto insurance", short: "For every mile ahead.", icon: "car", description: "From your daily commute to a weekend road trip, find coverage that fits the way you drive.", intro: "Your car takes you to the people and places that matter. Let’s find insurance that helps you feel prepared for the road ahead.", items: ["Liability coverage", "Collision and comprehensive options", "Uninsured and underinsured motorist options", "Coverage for your vehicles and drivers"], prompt: "Bring your vehicle details, driver information, and current policy if you have one." },
   { slug: "home", name: "Home insurance", short: "Protect your little piece of Texas.", icon: "home", description: "Help protect your home, the things inside it, and the life you’ve built around them.", intro: "Home is where your life happens. We’ll help you explore coverage for your property and belongings, with advice that makes the choices easier to understand.", items: ["Dwelling and other structures", "Personal belongings", "Personal liability options", "Additional living expense options"], prompt: "Have your property address, home details, and current policy ready for your conversation." },

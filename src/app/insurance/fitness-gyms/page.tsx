@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { Activity, ArrowDown, ArrowUp, Building2, ClipboardList, Clock, Dumbbell, Phone, ShieldCheck } from "lucide-react";
 import { QuoteFlow } from "@/components/quote-flow";
-import { agency, fitnessGymPath } from "@/lib/content";
+import { agency } from "@/lib/content";
+import { commercialQuotePath, fitnessCampaignStatus, fitnessGymPath } from "@/lib/fitness-campaign";
 import { getMailConfig } from "@/lib/microsoft-mail";
 import { createFormToken } from "@/lib/quote-security";
 import { coverageStructuredData, pageMetadata, serializeJsonLd } from "@/lib/seo";
@@ -23,12 +25,15 @@ const service = {
   description: "Request a commercial insurance quote for your Texas gym or fitness studio. Review member injury, coaching liability, equipment, and business interruption risks.",
 };
 
-export const metadata: Metadata = pageMetadata({
-  title: service.name,
-  description: service.description,
-  path: fitnessGymPath,
-  image,
-});
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: service.name,
+    description: service.description,
+    path: fitnessGymPath,
+    image,
+  }),
+  robots: { index: false, follow: process.env.VERCEL_ENV !== "preview" },
+};
 
 const coverageQuestions = [
   {
@@ -57,13 +62,29 @@ const coverageQuestions = [
   },
 ];
 
-async function FitnessQuoteForm() {
+export default async function FitnessGymPage() {
   await connection();
-  const mail = getMailConfig();
-  return <QuoteFlow formToken={mail ? createFormToken(mail.clientSecret) : null} campaign="fitness-gym" />;
-}
+  const status = fitnessCampaignStatus();
 
-export default function FitnessGymPage() {
+  if (status === "ended") redirect(commercialQuotePath);
+
+  if (status === "upcoming") {
+    return <section className="fitness-hero">
+      <div className="container">
+        <div className="fitness-intro">
+          <p className="eyebrow">Insurance for Texas gyms and studios</p>
+          <h1>Gym insurance campaign opens January 1</h1>
+          <p>The campaign runs January 1 through March 31, 2027. For help before January, request a business insurance quote or call our Round Rock team.</p>
+          <div className="fitness-actions">
+            <Link className="button button-primary" href={commercialQuotePath}>Request a business insurance quote</Link>
+            <a className="fitness-phone" href={agency.telephone}><Phone size={17} aria-hidden="true" /> Call {agency.phone}</a>
+          </div>
+        </div>
+      </div>
+    </section>;
+  }
+
+  const mail = getMailConfig();
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(coverageStructuredData(service)) }} />
     <section className="fitness-hero">
@@ -84,7 +105,9 @@ export default function FitnessGymPage() {
             </div>
           </div>
           <section className="fitness-quote" id="gym-quote" tabIndex={-1} aria-label="Gym insurance quote form">
-            <Suspense fallback={<p role="status">Loading the quote form…</p>}><FitnessQuoteForm /></Suspense>
+            <Suspense fallback={<p role="status">Loading the quote form…</p>}>
+              <QuoteFlow formToken={mail ? createFormToken(mail.clientSecret) : null} campaign="fitness-gym" />
+            </Suspense>
           </section>
           <figure className="fitness-hero-photo">
             <div className="fitness-photo-frame">
@@ -98,7 +121,7 @@ export default function FitnessGymPage() {
     <section className="section fitness-risks" aria-labelledby="fitness-coverage-title">
       <div className="container">
         <div className="fitness-section-heading">
-          <h2 id="fitness-coverage-title">Four coverage questions to ask before January</h2>
+          <h2 id="fitness-coverage-title">Four coverage questions for gym owners</h2>
           <p>The right policy depends on how members use your facility, who teaches there, and what it would take to reopen after damage.</p>
         </div>
         <div className="fitness-risk-grid">

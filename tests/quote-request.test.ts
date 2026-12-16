@@ -6,6 +6,7 @@ import { buildQuoteEmail } from "../src/lib/quote-email";
 import { centexLogoBase64 } from "../src/lib/email-logo";
 import { getMailConfig, sendQuoteEmail } from "../src/lib/microsoft-mail";
 import { allowQuoteAttempt, createFormToken, verifyFormToken } from "../src/lib/quote-security";
+import { fitnessCampaignStatus } from "../src/lib/fitness-campaign";
 import { POST } from "../src/app/api/quote-request/route";
 
 const sample: QuoteRequest = { firstName: "Taylor", lastName: "Sample", email: "taylor@example.com", phone: "(512) 555-0142", coverage: "commercial", zip: "78664", comments: "Please discuss business coverage with me.", contactPermission: true };
@@ -30,6 +31,13 @@ test("fitness gym leads require a facility name and commercial coverage", () => 
   assert.ok(validateQuote({ ...gym, facilityType: "unlisted" }).errors.facilityType);
   assert.ok(validateQuote({ ...gym, coverage: "home" }).errors.coverage);
   assert.ok(validateQuote({ ...gym, campaign: "other" }).errors.campaign);
+});
+
+test("fitness campaign opens and closes at midnight in Central Time", () => {
+  assert.equal(fitnessCampaignStatus(Date.parse("2027-01-01T05:59:59.999Z")), "upcoming");
+  assert.equal(fitnessCampaignStatus(Date.parse("2027-01-01T06:00:00Z")), "active");
+  assert.equal(fitnessCampaignStatus(Date.parse("2027-04-01T04:59:59.999Z")), "active");
+  assert.equal(fitnessCampaignStatus(Date.parse("2027-04-01T05:00:00Z")), "ended");
 });
 
 test("email escapes user HTML, keeps comments, and embeds the real supplied logo", () => {
@@ -136,7 +144,14 @@ test("quote API rejects invalid input and only confirms accepted submissions", a
     assert.equal((await POST(request(failed))).status, 409);
 
     fail = false;
+    let campaignClock = Date.parse("2027-01-01T05:59:59Z");
+    t.mock.method(Date, "now", () => campaignClock);
     const gym = { ...sample, campaign: "fitness-gym", businessName: "Studio <&>", facilityType: "Personal training studio" };
+    const callsBeforeOpening = calls;
+    assert.equal((await POST(request({ ...gym, formToken: token() }))).status, 409);
+    assert.equal(calls, callsBeforeOpening);
+
+    campaignClock = Date.parse("2027-01-01T06:00:00Z");
     const rejectedGym = await POST(request({ ...gym, businessName: "", formToken: token() }));
     assert.equal(rejectedGym.status, 400);
     assert.ok((await rejectedGym.json()).errors.businessName);
@@ -150,6 +165,12 @@ test("quote API rejects invalid input and only confirms accepted submissions", a
     assert.ok(gymMessage.body.content.includes("Personal training studio"));
     assert.ok(gymMessage.body.content.includes("Facility ZIP Code"));
     assert.ok(!sentMessages[0].subject.includes("Fitness gym"));
+
+    campaignClock = Date.parse("2027-04-01T05:00:00Z");
+    const callsAfterClosing = calls;
+    assert.equal((await POST(request({ ...gym, formToken: token() }))).status, 409);
+    assert.equal(calls, callsAfterClosing);
+    assert.equal((await POST(request({ ...sample, formToken: token() }))).status, 200);
   } finally {
     for (const key of keys) { if (original[key] === undefined) delete process.env[key]; else process.env[key] = original[key]; }
   }
