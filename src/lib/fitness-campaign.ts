@@ -1,11 +1,9 @@
 export const fitnessGymPath = "/insurance/fitness-gyms/";
 export const commercialQuotePath = "/quote/?coverage=commercial#instant-quote";
 
-// Midnight in Round Rock on January 1 (CST) and April 1 (CDT).
-const opensAt = Date.parse("2027-01-01T00:00:00-06:00");
+// Midnight on April 1 in Round Rock (CDT).
 const closesAt = Date.parse("2027-04-01T00:00:00-05:00");
 
-export function fitnessCampaignStatus(now = Date.now()) {
-  if (now < opensAt) return "upcoming";
-  return now < closesAt ? "active" : "ended";
+export function fitnessCampaignEnded(now = Date.now()) {
+  return now >= closesAt;
 }

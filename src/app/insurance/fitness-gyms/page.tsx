@@ -7,7 +7,7 @@ import { Suspense } from "react";
 import { Activity, ArrowDown, ArrowRight, Building2, ClipboardList, Clock, Dumbbell, MessageSquare, Phone, ShieldCheck } from "lucide-react";
 import { QuoteFlow } from "@/components/quote-flow";
 import { agency } from "@/lib/content";
-import { commercialQuotePath, fitnessCampaignStatus, fitnessGymPath } from "@/lib/fitness-campaign";
+import { commercialQuotePath, fitnessCampaignEnded, fitnessGymPath } from "@/lib/fitness-campaign";
 import { getMailConfig } from "@/lib/microsoft-mail";
 import { createFormToken } from "@/lib/quote-security";
 import { coverageStructuredData, pageMetadata, serializeJsonLd } from "@/lib/seo";
@@ -64,16 +64,12 @@ const coverageOptions = [
 
 export default async function FitnessGymPage() {
   await connection();
-  const status = fitnessCampaignStatus();
+  if (fitnessCampaignEnded()) redirect(commercialQuotePath);
 
-  if (status === "ended") redirect(commercialQuotePath);
-
-  const quoteOpen = status === "active";
-  const quoteHref = quoteOpen ? "#gym-quote" : commercialQuotePath;
-  const mail = quoteOpen ? getMailConfig() : null;
+  const mail = getMailConfig();
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(coverageStructuredData(service)) }} />
-    <section className={quoteOpen ? "fitness-hero" : "fitness-hero fitness-hero-upcoming"}>
+    <section className="fitness-hero">
       <div className="container">
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link><span>/</span>
@@ -91,18 +87,15 @@ export default async function FitnessGymPage() {
               <li>Personal training studios</li>
             </ul>
             <div className="fitness-actions">
-              <a className="button button-primary" href={quoteHref}>Request a quote <ArrowRight size={17} aria-hidden="true" /></a>
+              <a className="button button-primary" href="#gym-quote">Request a quote <ArrowRight size={17} aria-hidden="true" /></a>
               <a className="fitness-link" href="#fitness-coverage">Explore coverage options <ArrowDown size={17} aria-hidden="true" /></a>
             </div>
-            {!quoteOpen && <p className="fitness-timing">The gym-specific form opens January 1, 2027. You can request a business insurance quote today.</p>}
           </div>
-          {quoteOpen && (
-            <section className="fitness-quote" id="gym-quote" tabIndex={-1} aria-label="Gym insurance quote form">
-              <Suspense fallback={<p role="status">Loading the quote form…</p>}>
-                <QuoteFlow formToken={mail ? createFormToken(mail.clientSecret) : null} campaign="fitness-gym" />
-              </Suspense>
-            </section>
-          )}
+          <section className="fitness-quote" id="gym-quote" tabIndex={-1} aria-label="Gym insurance quote form">
+            <Suspense fallback={<p role="status">Loading the quote form…</p>}>
+              <QuoteFlow formToken={mail ? createFormToken(mail.clientSecret) : null} campaign="fitness-gym" />
+            </Suspense>
+          </section>
           <figure className="fitness-hero-photo">
             <div className="fitness-photo-frame">
               <Image src={image.src} alt={image.alt} fill preload sizes="(max-width: 820px) 100vw, 50vw" />
@@ -135,7 +128,7 @@ export default async function FitnessGymPage() {
           <div>
             <h2>Opening, renewing, or expanding?</h2>
             <p>Tell us how your facility runs. A Centex Insurance Solutions agent can help you review available options and explain how your operations or lease may affect them.</p>
-            <a className="button button-primary" href={quoteHref}>Request a quote <ArrowRight size={17} aria-hidden="true" /></a>
+            <a className="button button-primary" href="#gym-quote">Request a quote <ArrowRight size={17} aria-hidden="true" /></a>
             <div className="fitness-contact">
               <a className="fitness-link" href={agency.telephone}><Phone size={17} aria-hidden="true" /> Call {agency.phone}</a>
               <a className="fitness-link" href={agency.sms}><MessageSquare size={17} aria-hidden="true" /> Text us</a>

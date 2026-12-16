@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { fitnessCampaignStatus } from "@/lib/fitness-campaign";
+import { fitnessCampaignEnded } from "@/lib/fitness-campaign";
 import { getMailConfig, sendQuoteEmail } from "@/lib/microsoft-mail";
 import { validateQuote } from "@/lib/quote-request";
 import { allowQuoteAttempt, getSubmissionState, setSubmissionState, verifyFormToken } from "@/lib/quote-security";
@@ -57,7 +57,7 @@ export async function POST(request: Request) {
   const previous = getSubmissionState(reference);
   if (previous === "sent") return reply({ success: true, reference }, 200);
   if (previous) return reply({ error: "This request is already processing, or its delivery could not be confirmed. Please call (512) 770-6400 before resubmitting." }, 409);
-  if (data.campaign === "fitness-gym" && fitnessCampaignStatus() !== "active") {
+  if (data.campaign === "fitness-gym" && fitnessCampaignEnded()) {
     return reply({ error: "The gym insurance campaign is closed. Please call (512) 770-6400 for a business insurance quote." }, 409);
   }
   setSubmissionState(reference, "pending");

@@ -16,12 +16,6 @@
   align-items: start;
 }
 
-.fitness-hero-upcoming .fitness-hero-grid {
-  grid-template-areas: "intro photo";
-  grid-template-rows: auto;
-  align-items: center;
-}
-
 .fitness-intro {
   grid-area: intro;
 }
@@ -95,14 +89,6 @@
   text-underline-offset: .2em;
 }
 
-.fitness-timing {
-  max-width: 51ch;
-  margin: 10px 0 0;
-  color: var(--muted);
-  font-size: .83rem;
-  line-height: 1.55;
-}
-
 .fitness-hero-photo {
   grid-area: photo;
   margin: 0;
@@ -115,11 +101,6 @@
   overflow: hidden;
   border-radius: 24px;
   background: #cadbe4;
-}
-
-.fitness-hero-upcoming .fitness-photo-frame {
-  aspect-ratio: 5 / 4;
-  box-shadow: 0 16px 40px #133e5d20;
 }
 
 .fitness-photo-frame img {
@@ -321,14 +302,6 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "intro" "form" "photo";
     grid-template-rows: auto;
-  }
-
-  .fitness-hero-upcoming .fitness-hero-grid {
-    grid-template-areas: "intro" "photo";
-  }
-
-  .fitness-hero-upcoming .fitness-photo-frame {
-    aspect-ratio: 3 / 2;
   }
 
   .fitness-review {
